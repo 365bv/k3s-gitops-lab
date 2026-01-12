@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: guestbook-demo
+  namespace: argocd
+spec:
+  project: default
+  # 1. SOURCE: Where is the code? (Git)
+  source:
+    repoURL: https://github.com/argoproj/argocd-example-apps.git
+    targetRevision: HEAD
+    path: guestbook
+  
+  # 2. DESTINATION: Where should it run? (Your Cluster)
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  
+  # 3. POLICY: What to do? (Auto-Sync)
+  syncPolicy:
+    automated:
+      prune: true    # Delete things if I delete them from Git
+      selfHeal: true # Fix things if someone manually breaks them
